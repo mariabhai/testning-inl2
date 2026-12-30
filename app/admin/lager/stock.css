@@ -1,0 +1,90 @@
+.admin-stock-section {
+  margin-top: 40px;
+}
+
+.admin-stock-section h2 {
+  margin-bottom: 16px;
+  font-family: var(--font-archivo-black), Arial, sans-serif;
+  font-size: clamp(24px, 3vw, 30px);
+}
+
+.stock-table {
+  margin-top: 24px;
+  overflow-x: auto;
+}
+
+.stock-table table {
+  width: 100%;
+  border: 2px solid var(--brand-ink);
+  border-collapse: collapse;
+  background: white;
+  text-align: left;
+}
+
+.stock-table thead {
+  background: var(--brand-lime);
+}
+
+.stock-table th,
+.stock-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--brand-ink);
+  white-space: nowrap;
+}
+
+.admin-purchase-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.admin-purchase-field {
+  display: grid;
+  flex: 1 1 10rem;
+  min-width: 0;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-purchase-form :is(select, input, button) {
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 2px solid var(--brand-ink);
+  background: white;
+  color: var(--brand-ink);
+}
+
+.admin-purchase-form :is(select, input) {
+  width: 100%;
+  min-width: 0;
+}
+
+.admin-purchase-form button {
+  background: var(--brand-lime);
+  font-weight: 700;
+}
+
+.admin-purchase-form button:hover:enabled {
+  background: var(--brand-ink);
+  color: white;
+}
+
+.admin-purchase-form button:disabled {
+  opacity: 0.65;
+}
+
+.admin-purchase-form :is(p, output) {
+  flex-basis: 100%;
+}
+
+.admin-purchase-form p[role="alert"] {
+  font-weight: 700;
+}
+
+.stock-table:focus-visible,
+.admin-purchase-form :is(select, input, button):focus-visible {
+  outline: 3px solid var(--brand-cobalt);
+  outline-offset: 2px;
+}

@@ -1,0 +1,341 @@
+/* Vår historia and Smakguiden. */
+
+/* Flavour colours from docs/design/design-system.md. */
+:root {
+  --flavour-sweet-salty: #ff4f87;
+  --flavour-hot: #ff7043;
+  --flavour-sour: #ffe049;
+  --flavour-umami: #8b68f2;
+  --flavour-wild: #36d1c4;
+}
+
+.editorial-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.editorial-eyebrow-cobalt {
+  color: var(--brand-cobalt);
+}
+
+.editorial-hero,
+.editorial-story,
+.editorial-promise,
+.guide-closing,
+.guide-cards {
+  padding-inline: 16px;
+}
+
+.editorial-hero {
+  display: grid;
+  gap: 32px;
+  border-bottom: 2px solid var(--brand-ink);
+  background: var(--brand-cobalt);
+  color: var(--brand-cream);
+  padding-block: 48px;
+}
+
+.editorial-hero h1 {
+  margin-top: 24px;
+  font-family: var(--font-archivo-black), Arial, sans-serif;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.editorial-hero-accent {
+  margin-top: 24px;
+  color: var(--brand-lime);
+  font-size: 20px;
+}
+
+/* "passar dig" in the guide's heading is lime, with a dark offset shadow
+   like the homepage hero. */
+.guide-headline-accent {
+  color: var(--brand-lime);
+  text-shadow: 4px 4px 0 var(--brand-ink);
+}
+
+/* The short line in the guide's hero, styled like the catalogue's tagline. */
+.editorial-hero-tagline {
+  font-size: 16px;
+}
+
+.editorial-hero-photo {
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--brand-ink);
+}
+
+/* On mobile the photo goes from edge to edge. The negative margins
+   cancel the hero's 16px padding. Tailwind caps images at 100% wide,
+   so max-width is turned off. */
+.editorial-hero-photo-full {
+  width: calc(100% + 32px);
+  max-width: none;
+  margin-inline: -16px;
+  border-inline: none;
+}
+
+.editorial-ticker {
+  overflow: hidden;
+  border-bottom: 2px solid var(--brand-ink);
+  background: var(--brand-lime);
+  padding-block: 16px;
+  font-family: var(--font-archivo-black), Arial, sans-serif;
+  font-size: 16px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.editorial-ticker-track,
+.editorial-ticker ul {
+  display: flex;
+  width: max-content;
+}
+
+.editorial-ticker-track {
+  animation: ticker-roll 30s linear infinite;
+}
+
+/* Every word ends with a dot, so the two copies join seamlessly. */
+.editorial-ticker li::after {
+  content: "·";
+  margin-inline: 16px;
+}
+
+/* From one copy's width to the left, to the start: the text rolls right. */
+@keyframes ticker-roll {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-ticker-track {
+    animation: none;
+  }
+}
+
+.editorial-story {
+  display: grid;
+  gap: 24px;
+  padding-block: 64px;
+}
+
+.editorial-story h2,
+.editorial-promise h2,
+.guide-card h2,
+.guide-closing h2 {
+  font-family: var(--font-archivo-black), Arial, sans-serif;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.editorial-story h2 {
+  margin-top: 16px;
+  font-size: clamp(28px, 4vw, 44px);
+}
+
+.editorial-story-text {
+  display: grid;
+  gap: 20px;
+  font-size: 17px;
+}
+
+.editorial-promise {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+  margin: 0 16px 64px;
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+  padding-block: 40px;
+}
+
+.editorial-promise h2 {
+  margin-top: 16px;
+  color: var(--brand-lime);
+  font-size: clamp(28px, 3.5vw, 40px);
+}
+
+/* Each sentence of the promise on its own line. */
+.editorial-promise h2 span {
+  display: block;
+  white-space: nowrap;
+}
+
+.editorial-badge {
+  display: flex;
+  width: 120px;
+  height: 120px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--flavour-sweet-salty);
+  color: var(--brand-lime);
+  font-family: var(--font-archivo-black), Arial, sans-serif;
+  font-size: 64px;
+}
+
+/* A square white call to action with an arrow on the right. */
+.editorial-link {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  border: 2px solid var(--brand-ink);
+  background: #fff;
+  color: var(--brand-ink);
+  padding-inline: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.editorial-link-lime {
+  margin-top: 0;
+  background: var(--brand-lime);
+}
+
+.editorial-link:hover {
+  text-decoration: underline;
+}
+
+.editorial-link:focus-visible {
+  outline: 3px solid var(--brand-cobalt);
+  outline-offset: 3px;
+}
+
+/* Wrapping flex rows, centred, so a short last row sits in the middle. */
+.guide-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-block: 64px 48px;
+}
+
+.guide-card {
+  flex: 0 1 100%;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--brand-ink);
+  background: var(--brand-cream);
+  padding: 24px 28px;
+}
+
+.guide-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.guide-card h2 {
+  margin-top: 32px;
+  font-size: 32px;
+}
+
+.guide-card-description {
+  margin-block: 16px 40px;
+  font-size: 15px;
+}
+
+.guide-card-products {
+  margin-block: 8px 32px;
+  font-size: 14px;
+}
+
+/* Keeps the links at the bottom when cards in a row differ in height. */
+.guide-card .editorial-link {
+  margin-top: auto;
+}
+
+.guide-closing {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+  margin: 0 16px 64px;
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+  padding-block: 40px;
+}
+
+.guide-closing h2 {
+  font-size: 28px;
+}
+
+.guide-closing p {
+  margin-top: 12px;
+}
+
+@media (min-width: 48rem) {
+  .editorial-hero,
+  .editorial-story,
+  .guide-cards {
+    padding-inline: 64px;
+  }
+
+  .editorial-hero-split,
+  .editorial-story {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Bottom right of the hero, where the catalogue has its tagline. */
+  .editorial-hero-tagline {
+    align-self: end;
+    justify-self: end;
+  }
+
+  /* The photo fills its column from the top of the hero to the bottom.
+     The negative margins cancel the hero's 48px padding, and
+     object-fit crops the photo instead of stretching it. */
+  .editorial-hero-photo-full {
+    width: 100%;
+    margin-inline: 0;
+    border-inline: 2px solid var(--brand-ink);
+    align-self: stretch;
+    height: auto;
+    margin-block: -48px;
+    border-block: none;
+    object-fit: cover;
+  }
+
+  .editorial-promise,
+  .guide-closing {
+    margin-inline: 64px;
+    padding-inline: 48px;
+  }
+
+  .editorial-promise {
+    grid-template-columns: auto 1fr 1fr;
+  }
+
+  .guide-closing {
+    grid-template-columns: 1fr auto;
+  }
+
+  /* Two cards per row on tablets. */
+  .guide-card {
+    flex-basis: calc((100% - 28px) / 2);
+  }
+}
+
+/* Three cards per row on desktop. */
+@media (min-width: 64rem) {
+  .guide-card {
+    flex-basis: calc((100% - 2 * 28px) / 3);
+  }
+}

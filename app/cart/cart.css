@@ -1,0 +1,59 @@
+/* Feedback when a bag is added. CartBadge imports this file, and the badge
+   is on every page, so the cart-bump keyframes are there for the card's +
+   button too (see catalogue.css). */
+
+@keyframes cart-bump {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.3);
+  }
+}
+
+.cart-badge-bump {
+  animation: cart-bump 300ms ease-out;
+}
+
+/* Smaken säkrad, shown beside the button that added the bag: a black
+   label with a hard lime shadow, the CTA buttons turned inside out. */
+.add-confirmation {
+  display: inline-block;
+  background: var(--brand-ink);
+  box-shadow: 3px 3px 0 var(--brand-lime);
+  padding: 6px 10px;
+  color: var(--brand-cream);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Slutsåld, beside a sold-out flavour's + or Lägg i varukorg, in the same grey
+   as the disabled buttons. */
+.sold-out-hint {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Fåtal kvar!, beside the + or Lägg i varukorg when only 1–4 bags are left.
+   Near-black on the brand lime, so it catches the eye. */
+.low-stock-hint {
+  display: inline-block;
+  background: var(--brand-lime);
+  padding: 4px 8px;
+  color: var(--brand-ink);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* With reduced motion nothing moves, but the count and the text still update. */
+@media (prefers-reduced-motion: reduce) {
+  .cart-badge-bump {
+    animation: none;
+  }
+}

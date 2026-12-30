@@ -1,0 +1,310 @@
+/* Cart, after docs/design/desktop/cart.png and docs/design/mobile/cart.png. */
+
+:root {
+  --cart-notice-surface: #fff0b8;
+  --cart-plate-surface: #f3e9ce;
+  --cart-control-surface: #fff;
+}
+
+.cart-page {
+  padding: 24px 16px 48px;
+}
+
+.cart-eyebrow {
+  color: var(--brand-cobalt);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.cart-title {
+  margin-top: 8px;
+  border-bottom: 2px solid var(--brand-ink);
+  padding-bottom: 16px;
+  font-family: var(--font-archivo-black), Arial, sans-serif;
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.cart-message {
+  margin-top: 24px;
+}
+
+/* The removed-product notice. */
+.cart-notice {
+  margin-top: 24px;
+  border: 2px solid var(--brand-ink);
+  background: var(--cart-notice-surface);
+  padding: 16px;
+}
+
+.cart-notice h2,
+.cart-empty h2 {
+  font-family: var(--font-archivo-black), Arial, sans-serif;
+  font-size: 22px;
+  text-transform: uppercase;
+}
+
+.cart-notice p {
+  margin-top: 8px;
+}
+
+.cart-empty {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 630px;
+  margin-top: 24px;
+  border: 2px solid var(--brand-ink);
+  padding: 24px;
+}
+
+.cart-empty p {
+  color: var(--text-secondary);
+}
+
+.cart-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  margin-top: 24px;
+}
+
+/* Stack quantity and price below the product when space is limited. */
+.cart-line {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 16px 20px;
+  border-bottom: 1px solid var(--text-secondary);
+  padding-block: 24px;
+}
+
+.cart-line-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--brand-ink);
+  background: var(--cart-plate-surface);
+  padding: 8px;
+}
+
+.cart-line-category {
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.cart-line-info h2 {
+  margin-top: 6px;
+  font-family: var(--font-archivo-black), Arial, sans-serif;
+  font-size: 22px;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+/* Under the name of a line with more bags than are left. "Endast X påsar kvar
+   i lager." is lime like Fåtal kvar! on the cards, and "Slutknaprad – snart
+   tillbaka!" is the black sold-out label from the catalogue. */
+.cart-stock-warning,
+.cart-sold-out {
+  width: fit-content;
+  margin-top: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cart-stock-warning {
+  background: var(--brand-lime);
+  color: var(--brand-ink);
+}
+
+.cart-sold-out {
+  border: 2px solid var(--brand-ink);
+  background: var(--brand-ink);
+  box-shadow: 3px 3px 0 var(--brand-lime);
+  color: var(--brand-cream);
+}
+
+.cart-line-actions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cart-remove {
+  min-height: 44px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cart-remove:hover,
+.cart-line-info a:hover {
+  text-decoration: underline;
+}
+
+.cart-quantity {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  width: 140px;
+  height: 50px;
+  align-items: center;
+  border: 2px solid var(--brand-ink);
+  background: var(--cart-control-surface);
+  text-align: center;
+}
+
+.cart-quantity button {
+  height: 100%;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.cart-quantity button:disabled {
+  color: var(--text-secondary);
+  cursor: default;
+}
+
+.cart-line-price {
+  font-weight: 700;
+}
+
+/* The bill: cobalt panel with a lime checkout button. */
+.cart-bill {
+  display: grid;
+  gap: 24px;
+  align-self: start;
+  border: 2px solid var(--brand-ink);
+  background: var(--brand-cobalt);
+  color: var(--brand-cream);
+  padding: 24px;
+}
+
+.cart-bill h2 {
+  font-family: var(--font-archivo-black), Arial, sans-serif;
+  font-size: 28px;
+  text-transform: uppercase;
+}
+
+/* Each row: label on the left, amount on the right. */
+.cart-bill dl > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.cart-bill dd {
+  font-weight: 700;
+}
+
+/* Delsumma and Frakt, then a line before the total. */
+.cart-bill-rows {
+  display: grid;
+  gap: 16px;
+  border-bottom: 2px solid var(--brand-cream);
+  padding-bottom: 32px;
+}
+
+.cart-bill-total > div {
+  align-items: baseline;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.cart-bill-total dd {
+  color: var(--brand-lime);
+  font-family: var(--font-archivo-black), Arial, sans-serif;
+  font-size: 22px;
+}
+
+.cart-bill-note {
+  font-size: 12px;
+  text-align: center;
+}
+
+.cart-button {
+  display: inline-flex;
+  min-height: 56px;
+  align-items: center;
+  border: 2px solid var(--brand-ink);
+  background: var(--brand-lime);
+  box-shadow: 5px 5px 0 var(--brand-ink);
+  color: var(--brand-ink);
+  padding-inline: 22px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cart-button:hover {
+  text-decoration: underline;
+}
+
+.cart-button:active {
+  box-shadow: 0 0 0 var(--brand-ink);
+  translate: 5px 5px;
+}
+
+.cart-button:disabled {
+  background: var(--brand-cream);
+  box-shadow: none;
+  color: var(--text-secondary);
+  text-decoration: none;
+  translate: none;
+  cursor: not-allowed;
+}
+
+.cart-remove:focus-visible,
+.cart-quantity button:focus-visible,
+.cart-button:focus-visible,
+.cart-line a:focus-visible {
+  outline: 3px solid var(--brand-cobalt);
+  outline-offset: 3px;
+}
+
+.cart-bill .cart-button:focus-visible {
+  outline-color: var(--brand-lime);
+}
+
+@media (min-width: 48rem) {
+  .cart-page {
+    padding: 48px 32px 80px;
+  }
+
+  .cart-line {
+    grid-template-columns: 155px minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .cart-line-actions {
+    grid-column: auto;
+    gap: 24px;
+  }
+}
+
+@media (min-width: 64rem) {
+  .cart-page {
+    padding-inline: 56px;
+  }
+}
+
+@media (min-width: 80rem) {
+  .cart-layout {
+    grid-template-columns: minmax(0, 1fr) 430px;
+    gap: 72px;
+  }
+}

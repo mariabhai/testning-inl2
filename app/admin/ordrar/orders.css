@@ -1,0 +1,10 @@
+.admin-orders-pagination,
+.admin-orders-invalid-page {
+  margin-top: 24px;
+}
+
+.admin-orders-invalid-page .storefront-state__action {
+  min-height: 44px;
+  margin-top: 12px;
+  padding-inline: 12px;
+}

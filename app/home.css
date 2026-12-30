@@ -1,0 +1,162 @@
+/* The homepage at /. The product cards use catalogue.css, the banner
+   editorial.css. */
+
+.home-hero {
+  display: grid;
+  border-bottom: 2px solid var(--brand-ink);
+  background: var(--brand-cobalt);
+  color: var(--brand-cream);
+}
+
+.home-hero-text {
+  padding: 48px 16px;
+}
+
+.home-hero h1 {
+  font-family: var(--font-archivo-black), Arial, sans-serif;
+  /* On mobile the longest line, RAMARNA., is about six times as wide as
+     the font size. Dividing by 7.5 (6 / 0.8) makes it fill 80% of the
+     screen minus the 16px padding. */
+  font-size: calc((100vw - 32px) / 7.5);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+/* "utanför" is lime, on its own line, with a dark offset shadow. */
+.home-hero-accent {
+  display: block;
+  color: var(--brand-lime);
+  text-shadow: 4px 4px 0 var(--brand-ink);
+}
+
+.home-hero-subheading {
+  max-width: 24rem;
+  margin-top: 24px;
+  font-size: 18px;
+}
+
+.home-button {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 24px;
+  margin-top: 24px;
+  border: 2px solid var(--brand-ink);
+  background: var(--brand-lime);
+  box-shadow: 4px 4px 0 var(--brand-ink);
+  color: var(--brand-ink);
+  padding-inline: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.home-button:hover,
+.home-all-link:hover {
+  text-decoration: underline;
+}
+
+.home-button:focus-visible,
+.home-all-link:focus-visible {
+  outline: 3px solid var(--brand-lime);
+  outline-offset: 4px;
+}
+
+.home-promises {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 32px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.home-promises li::before {
+  content: "✦ ";
+  color: var(--brand-lime);
+}
+
+/* On mobile the photo is square, but never higher than the screen below
+   the 112px navigation. The photo is cropped to fill the box. */
+.home-hero-media {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: calc(100svh - 112px);
+  border-top: 2px solid var(--brand-ink);
+}
+
+.home-hero-photo {
+  object-fit: cover;
+}
+
+.home-featured {
+  padding: 64px 16px 0;
+}
+
+.home-featured-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.home-featured-heading .catalogue-eyebrow {
+  margin-bottom: 8px;
+}
+
+/* Only the section title: the product names in the cards are h2s too. */
+.home-featured-heading h2 {
+  font-family: var(--font-archivo-black), Arial, sans-serif;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.home-all-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 2px solid var(--brand-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.home-all-link:focus-visible {
+  outline-color: var(--brand-cobalt);
+}
+
+@media (min-width: 48rem) {
+  /* Side by side, the hero is as high as the screen below the 78px
+     navigation, but no higher than a square photo in its half. */
+  .home-hero {
+    grid-template-columns: 1fr 1fr;
+    min-height: min(calc(100svh - 78px), 50vw);
+  }
+
+  /* svh is a hundredth of the screen height, so beside the photo the
+     headline also shrinks on a low screen and the hero fits. */
+  .home-hero h1 {
+    font-size: clamp(40px, min(7vw, 10svh), 96px);
+  }
+
+  .home-hero-text {
+    align-self: center;
+    padding: clamp(24px, 6svh, 64px) clamp(24px, 5vw, 72px);
+  }
+
+  /* The photo box follows the hero's height instead of setting it. */
+  .home-hero-media {
+    aspect-ratio: auto;
+    max-height: none;
+    border-top: none;
+    border-left: 2px solid var(--brand-ink);
+  }
+
+  .home-featured {
+    padding-inline: clamp(24px, 5vw, 72px);
+  }
+}

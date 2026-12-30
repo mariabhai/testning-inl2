@@ -1,0 +1,41 @@
+/* Föregående, Sida X av Y and Nästa. The pills come from catalogue.css. */
+
+.page-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 24px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.page-controls .filter-pill {
+  justify-content: center;
+}
+
+/* Föregående and Nästa are equally wide on a wide screen. */
+@media (min-width: 80rem) {
+  .page-controls .filter-pill {
+    min-width: 145px;
+  }
+}
+
+/* Only the links: the disabled one is plain text. */
+.page-controls a.filter-pill:hover {
+  border-color: var(--brand-cobalt);
+  color: var(--brand-cobalt);
+}
+
+.page-controls a.filter-pill:focus-visible {
+  outline: 3px solid var(--brand-cobalt);
+  outline-offset: 4px;
+}
+
+.page-controls__disabled,
+.page-controls__disabled:hover {
+  border-color: var(--text-secondary);
+  color: var(--text-secondary);
+  text-decoration: none;
+  opacity: 0.6;
+}

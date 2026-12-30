@@ -1,0 +1,17 @@
+/* Search results. The cards, grid and messages come from catalogue.css. */
+
+/* A long search term breaks instead of causing sideways scrolling. */
+.search-heading,
+.search-results h2 {
+  overflow-wrap: anywhere;
+}
+
+/* The term is lime with a dark offset shadow, like the homepage hero. */
+.search-term {
+  color: var(--brand-lime);
+  text-shadow: 4px 4px 0 var(--brand-ink);
+}
+
+.search-results {
+  padding-block: 32px 48px;
+}

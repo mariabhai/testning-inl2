@@ -1,0 +1,436 @@
+.konto-guest,
+.konto-account {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.konto-sign-in {
+  width: 100%;
+  max-width: 40rem;
+  justify-self: center;
+  padding: 48px 16px;
+}
+
+.konto-guest h1,
+.konto-account h1,
+.konto-campaign p {
+  font-family: var(--font-archivo-black), Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.konto-guest h1,
+.konto-account h1 {
+  margin-block: 16px;
+  font-size: clamp(36px, 5vw, 54px);
+}
+
+.konto-eyebrow {
+  color: var(--brand-cobalt);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.konto-subtitle,
+.konto-registration {
+  color: #66635c;
+}
+
+.konto-registration {
+  text-align: center;
+}
+
+.konto-auth-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-block: 32px;
+}
+
+.konto-auth-form label {
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.konto-auth-form input {
+  width: 100%;
+  min-height: 52px;
+  margin-bottom: 24px;
+  border: 2px solid var(--brand-ink);
+  padding-inline: 16px;
+  background: white;
+  color: var(--brand-ink);
+}
+
+.konto-auth-form input::placeholder {
+  color: #66635c;
+}
+
+.konto-register-fields {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.konto-register-fields label {
+  display: block;
+}
+
+.konto-register-fields input {
+  margin-bottom: 0;
+}
+
+.konto-register-fields input[aria-invalid="true"] {
+  border-color: #f5462c;
+}
+
+.konto-register-fields p {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.konto-registration-note {
+  margin-top: 24px;
+  border: 2px solid var(--brand-ink);
+  padding: 12px 16px;
+  background: #fff0b8;
+  font-size: 14px;
+}
+
+.konto-auth-form [role="alert"] {
+  margin-bottom: 16px;
+  border: 2px solid var(--brand-ink);
+  padding: 12px;
+  background: #fff0b8;
+}
+
+@media (min-width: 64rem) {
+  .konto-register-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .konto-register-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.konto-auth-form button,
+.konto-logout {
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.konto-auth-form button {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  border: 2px solid var(--brand-ink);
+  padding-inline: 22px;
+  background: #c8ff38;
+  box-shadow: 5px 5px var(--brand-ink);
+}
+
+.konto-auth-form button:disabled,
+.konto-logout:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+.konto-registration a {
+  margin-inline-start: 8px;
+  color: var(--brand-cobalt);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.konto-campaign {
+  display: grid;
+  gap: 32px;
+  justify-items: start;
+  padding: clamp(24px, 5vw, 64px);
+  background: var(--brand-cobalt);
+  color: white;
+}
+
+.konto-campaign p {
+  font-size: clamp(40px, 5vw, 64px);
+}
+
+.konto-campaign p span {
+  color: #c8ff38;
+}
+
+.konto-campaign-shadow {
+  text-shadow: 4px 4px 0 var(--brand-ink);
+}
+
+.konto-campaign-brand {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.konto-campaign img {
+  width: clamp(150px, 18vw, 232px);
+  height: auto;
+  justify-self: end;
+}
+
+.konto-account {
+  gap: 24px;
+  padding: 32px clamp(16px, 4vw, 56px);
+}
+
+.konto-account-header {
+  grid-column: 1 / -1;
+}
+
+.konto-account-header h1 {
+  margin-block-end: 0;
+  overflow-wrap: anywhere;
+}
+
+.konto-panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  align-self: start;
+  gap: 8px 12px;
+  justify-items: start;
+  border: 2px solid var(--brand-ink);
+  padding: 16px;
+  background: white;
+  font-weight: 700;
+}
+
+.konto-panel-email {
+  color: #66635c;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.konto-panel > .konto-logout,
+.konto-panel > [role="alert"] {
+  grid-column: 1 / -1;
+}
+
+.konto-initial {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border: 2px solid var(--brand-ink);
+  border-radius: 50%;
+  background: #ff4f87;
+  font-size: 24px;
+}
+
+.konto-logout {
+  text-decoration: underline;
+}
+
+.konto-greeting {
+  font-size: 18px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.konto-order-history-header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-block-end: 24px;
+}
+
+.konto-order-history h2 {
+  font-family: var(--font-archivo-black), Arial, sans-serif;
+  font-size: clamp(24px, 3vw, 30px);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.konto-shop-more,
+.konto-panel-link {
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 2px solid var(--brand-ink);
+  padding: 8px 20px;
+  color: var(--brand-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.konto-panel-link {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  background: var(--brand-lime);
+}
+
+.konto-panel-link:first-of-type {
+  margin-block-start: 8px;
+}
+
+.konto-shop-more {
+  display: inline-flex;
+  background: white;
+  box-shadow: 5px 5px var(--brand-ink);
+}
+
+.konto-shop-more:hover {
+  background: var(--brand-lime);
+}
+
+.konto-order-list {
+  display: grid;
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.konto-order-history-content > .page-controls,
+.konto-order-card > .konto-shop-more {
+  margin-block-start: 24px;
+}
+
+.konto-order-card {
+  border: 2px solid var(--brand-ink);
+  padding: clamp(16px, 2vw, 28px);
+  background: white;
+  overflow-wrap: anywhere;
+}
+
+.konto-order-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-block-end: 20px;
+}
+
+.konto-order-number {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.konto-order-details dt {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.konto-order-details dd {
+  font-weight: 700;
+}
+
+.konto-order-number dd,
+.konto-order-total dd {
+  font-family: var(--font-archivo-black), Arial, sans-serif;
+  font-weight: 400;
+}
+
+.konto-order-items {
+  display: grid;
+  gap: 4px;
+  color: var(--text-secondary);
+}
+
+.konto-order-confirmation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-block-start: 16px;
+  font-size: 14px;
+}
+
+.konto-order-confirmation button {
+  min-height: 44px;
+  border: 2px solid var(--brand-ink);
+  padding: 6px 12px;
+  background: white;
+  color: var(--brand-ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.konto-order-confirmation button:hover:not(:disabled) {
+  background: var(--brand-lime);
+}
+
+.konto-order-confirmation button:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+@media (min-width: 48rem) {
+  .konto-guest {
+    min-height: calc(100vh - 78px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .konto-sign-in {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 64px clamp(32px, 5vw, 60px);
+  }
+
+  .konto-campaign {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .konto-account {
+    grid-template-columns: minmax(11rem, 17rem) minmax(0, 1fr);
+    column-gap: clamp(24px, 4vw, 56px);
+  }
+
+  .konto-account-header {
+    grid-row: 1;
+  }
+
+  .konto-panel {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .konto-order-history {
+    display: grid;
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    grid-template-rows: subgrid;
+  }
+
+  .konto-order-history-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-block-end: 0;
+  }
+
+  .konto-shop-more {
+    box-shadow: none;
+  }
+
+  .konto-order-details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .konto-order-number {
+    display: block;
+    grid-column: auto;
+  }
+
+  .konto-order-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}

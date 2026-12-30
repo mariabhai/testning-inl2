@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="482" height="672" viewBox="0 0 482 672">
+  <!-- Shared placeholder for flavours without their own photo. No text. -->
+  <path d="M40 72 C26 220 26 452 40 600 L442 600 C456 452 456 220 442 72 Z" fill="#efe7d2"/>
+  <path d="M70 96 C58 230 58 440 70 576 L104 576 C92 440 92 230 104 96 Z" fill="#fff9e9" opacity="0.6"/>
+  <path d="M40.0 12 L60.1 24 L80.2 12 L100.3 24 L120.4 12 L140.5 24 L160.6 12 L180.7 24 L200.8 12 L220.9 24 L241.0 12 L261.1 24 L281.2 12 L301.3 24 L321.4 12 L341.5 24 L361.6 12 L381.7 24 L401.8 12 L421.9 24 L442.0 12 L442 72 L40 72 Z" fill="#ddd2b6"/>
+  <path d="M40 600 L442 600 L442.0 660 L421.9 648 L401.8 660 L381.7 648 L361.6 660 L341.5 648 L321.4 660 L301.3 648 L281.2 660 L261.1 648 L241.0 660 L220.9 648 L200.8 660 L180.7 648 L160.6 660 L140.5 648 L120.4 660 L100.3 648 L80.2 660 L60.1 648 L40.0 660 Z" fill="#ddd2b6"/>
+  <g stroke="#c9bd9c" stroke-width="3">
+    <line x1="40" y1="56" x2="442" y2="56"/>
+    <line x1="40" y1="616" x2="442" y2="616"/>
+  </g>
+  <g transform="rotate(-18 241 336)">
+    <ellipse cx="241" cy="336" rx="104" ry="72" fill="#e3d5ad"/>
+    <path d="M161 322 C201 300 281 300 321 322 M171 352 C211 334 271 334 311 352" fill="none" stroke="#cdbb8a" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

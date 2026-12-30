@@ -1,0 +1,43 @@
+{
+  "name": "knas-och-krisp",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "search:index": "vite-node --config scripts/vite.config.ts scripts/index-search.ts",
+    "lint": "biome check",
+    "format": "biome format --write",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@stripe/react-stripe-js": "8.0.0",
+    "@stripe/stripe-js": "10.5.0",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.119.2",
+    "algoliasearch": "5.65.1",
+    "next": "16.4.6",
+    "postgres": "3.4.9",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "stripe": "23.2.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.2",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vite": "6.4.6",
+    "vitest": "3.2.7"
+  }
+}

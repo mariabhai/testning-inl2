@@ -1,0 +1,361 @@
+/* Alla smaker. The cobalt hero itself lives in globals.css (.catalogue-heading). */
+
+/* Design tokens from docs/design/design-system.md that the catalogue uses. */
+:root {
+  --surface-white: #fff;
+  --surface-product: #f3e9ce;
+}
+
+.catalogue-eyebrow,
+.catalogue-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.catalogue-eyebrow {
+  margin-bottom: 24px;
+}
+
+/* "Inget trams." is lime, with a dark offset shadow like the homepage hero. */
+.catalogue-headline-accent {
+  display: block;
+  color: var(--brand-lime);
+  text-shadow: 4px 4px 0 var(--brand-ink);
+}
+
+.catalogue-tagline {
+  margin-top: 16px;
+  font-size: 16px;
+}
+
+.catalogue-filters,
+.catalogue-products {
+  padding-inline: 16px;
+}
+
+.catalogue-filters {
+  padding-block: 24px 16px;
+}
+
+/* Air below the last thing on the page: the page controls, or the message
+   that replaces the cards. The same 48px as search. */
+.catalogue-products {
+  padding-bottom: 48px;
+}
+
+/* Each pill is as wide as its text, and the pills wrap onto as many rows
+   as they need. */
+.catalogue-filters ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.filter-pill {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  border: 2px solid var(--brand-ink);
+  border-radius: 22px;
+  padding-inline: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.filter-pill:hover {
+  text-decoration: underline;
+}
+
+/* The selected pills, and the reset link in the empty state, are filled. */
+.filter-pill[aria-current="true"],
+.catalogue-empty .filter-pill {
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+}
+
+/* A filter pill turns lime on hover. A selected one stays black with lime
+   text, so a click shows at once. filter: none removes the darkening from
+   globals.css, which would dull the lime. */
+@media (hover: hover) {
+  .catalogue-filters .filter-pill:hover {
+    background: var(--brand-lime);
+    filter: none;
+  }
+
+  .catalogue-filters .filter-pill[aria-current="true"]:hover {
+    background: var(--brand-ink);
+    color: var(--brand-lime);
+  }
+}
+
+/* The number of flavours the current filter shows. */
+.catalogue-summary {
+  margin-bottom: 32px;
+}
+
+.catalogue-empty {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  border: 2px solid var(--brand-ink);
+  background: var(--surface-white);
+  padding: 32px 24px;
+}
+
+/* Card titles and the empty-state title share the same heading style. */
+.catalogue-empty h2,
+.product-card h2 {
+  font-family: var(--font-archivo-black), Arial, sans-serif;
+  font-size: 22px;
+  line-height: 28px;
+}
+
+/* The cards fill the same width as the heading. Each column takes an equal
+   share (1fr), and minmax(0, …) lets it shrink, so the cards never cause
+   sideways scrolling. One column on a phone. */
+.product-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  padding-bottom: 48px;
+}
+
+/* The card holds the link and the + button. The button is placed on the
+   price row, at the bottom right, so it needs a positioned parent. */
+.product-card {
+  position: relative;
+}
+
+.product-card-link {
+  display: block;
+}
+
+.product-card-link:focus-visible,
+.card-add-button:focus-visible {
+  outline: 3px solid var(--brand-cobalt);
+  outline-offset: 4px;
+}
+
+.product-card-media {
+  /* The sold-out label is placed inside this box. */
+  position: relative;
+  display: flex;
+  aspect-ratio: 300 / 360;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border: 2px solid var(--brand-ink);
+  background: var(--surface-product);
+}
+
+.product-card-media img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  transition: transform 200ms ease;
+}
+
+/* The bag tilts slightly when the card is hovered or focused. */
+.product-card-link:hover .product-card-media img,
+.product-card-link:focus-visible .product-card-media img {
+  transform: rotate(-4deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card-media img {
+    transition: none;
+  }
+}
+
+/* Slutknaprad – snart tillbaka!, a black label like Smaken säkrad. The
+   product page shows it under the price. */
+.sold-out-label {
+  background: var(--brand-ink);
+  box-shadow: 3px 3px 0 var(--brand-lime);
+  padding: 8px 12px;
+  color: var(--brand-cream);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* On a card it lies at an angle across the middle of the picture. */
+.product-card-media .sold-out-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+}
+
+/* Space between the category and rating row and the name. */
+.product-card h2 {
+  margin-top: 16px;
+  text-transform: uppercase;
+}
+
+/* The category and ★ (4) · 12 recensioner share one row. When the card is
+   too narrow, the rating wraps below the category. */
+.product-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+/* The category on a card is grey, like the rating beside it. */
+.product-card-meta .catalogue-label {
+  color: var(--text-secondary);
+}
+
+/* The star takes the same grey as the review count. */
+.product-card .product-rating {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.product-card-description {
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.product-card-price {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 4px;
+  /* Room for the + button and Smaken säkrad beside the price. */
+  padding-right: 180px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Smaken säkrad and the + button, at the right end of the price row. */
+.card-add {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The button only takes the clicks, and keeps the 44 × 44 touch area.
+   The smaller span inside it draws the square, so the square can bump
+   without the button losing focus. */
+.card-add-button {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+.card-add-square {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--brand-ink);
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.card-add-button:hover .card-add-square {
+  background: var(--brand-lime);
+}
+
+/* The + of a sold-out flavour is grey and doesn't turn lime. */
+.card-add-button:disabled {
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.card-add-button:disabled .card-add-square {
+  border-color: var(--text-secondary);
+  background: transparent;
+}
+
+/* The cart-bump keyframes live in app/cart/cart.css, with the badge's. */
+.card-add-bump {
+  animation: cart-bump 300ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-add-bump {
+    animation: none;
+  }
+}
+
+/* Two columns from 640px, for tablets held upright. */
+@media (min-width: 40rem) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+}
+
+@media (min-width: 48rem) {
+  .catalogue-heading {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .catalogue-eyebrow {
+    grid-column: 1 / -1;
+  }
+
+  .catalogue-filters {
+    padding-block: 28px 40px;
+  }
+
+  .catalogue-filters ul {
+    gap: 12px;
+  }
+
+  .catalogue-filters,
+  .catalogue-products {
+    padding-inline: clamp(24px, 5vw, 72px);
+  }
+}
+
+/* Three columns from 960px, for tablets held sideways. Only in Alla smaker:
+   the homepage's four featured cards stay two by two. */
+@media (min-width: 60rem) {
+  .catalogue-products .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 80rem) {
+  /* On a wide screen the label sits beside the pills. */
+  .catalogue-filters {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+  }
+
+  .catalogue-filters ul {
+    gap: 20px;
+    margin-top: 0;
+  }
+
+  /* Four columns on both pages. The catalogue selector is listed too, so
+     it replaces the three columns above. */
+  .product-grid,
+  .catalogue-products .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* More space between the rows than between the cards in a row. */
+    gap: 48px 24px;
+  }
+}
