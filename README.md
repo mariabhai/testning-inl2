@@ -1,49 +1,45 @@
-# E2E-tester för Knas & Krisp
+# Knas & Krisp – inlämning 2
 
-Knas & Krisp är en webbshop för chips med oväntade smaker. I den här uppgiften testar jag användarflöden i projektet med Playwright.
+Knas & Krisp är en webbshop för chips som jag jobbat med tidigare. I den här uppgiften har jag lagt till tester för frakten, varukorgen, kassan och mejlet som skickas efter ett köp.
 
-## Verktyg och kvalitetssäkring
+## Kör testerna
 
-- **Playwright:** kör E2E-tester i webbläsaren för att kontrollera vad användaren kan göra och se.
-- **Biome:** granskar kod och formatering med linting.
-- **Codex:** har hjälpt till att skriva och felsöka testerna. Testerna och resultaten har sedan granskats.
-
-## Kom igång
-
-Projektet behöver Node.js 22, npm och en lokal testmiljö enligt `.env.example`. Använd en testdatabas med minst en produkt i lager. För kassatestet behövs även `GUEST_ORDER_SECRET` i den lokala miljön. Använd inte produktionsdata.
+Med Node.js 22 kan du installera projektet och köra alla tio tester med de här kommandona.
 
 ```bash
 npm ci
-npx playwright install chromium
-npm run test:e2e
+npm test
 ```
 
-Playwright startar utvecklingsservern automatiskt om den inte redan körs på port 3000. Om servern redan körs använder Playwright den och dess miljöinställningar.
+När beroendena är installerade går testerna att köra utan internet, databas eller lokal server. De behöver ingen `.env`-fil.
 
-För att kontrollera koden med Biome:
+Om du vill köra en del i taget kan du använda `npm test -- tests/unit` för enhetstesterna eller `npm test -- tests/integration` för integrationstesterna.
 
-```bash
-npm run lint
-```
+De äldre testerna har kvar egna kommandon. `npm run test:db` kör testerna som behöver appen och testmiljön. `npm run test:e2e` kör de tidigare Playwright-testerna och kräver också Chromium (`npx playwright install chromium`).
 
-## Vad testas?
+## Testtabell
 
-Testerna finns i `e2e/` och kontrollerar att en besökare kan:
+| Testfil | Typ | Vad testas | Vad mockas |
+| --- | --- | --- | --- |
+| [shipping.test.ts](tests/unit/shipping.test.ts) | Enhet, 5 fall | När frakten kostar 49 kr och när den blir gratis, bland annat precis vid gränsen 350 kr | Inget |
+| [cart-route.test.ts](tests/integration/cart-route.test.ts) | Integration, 2 fall | Vad API:t svarar när en vara saknas eller ett produkt-ID är ogiltigt | `getCartProducts`, funktionen som hämtar varorna |
+| [order-confirmation.test.ts](tests/integration/order-confirmation.test.ts) | Integration, 1 fall | Att ordermejlet får rätt adress, ordernummer och totalsumma | Databasfunktionen `sql` och anropet till mejltjänsten Resend via `fetch` |
+| [checkout-phone.test.ts](tests/integration/checkout-phone.test.ts) | Integration, 2 fall | Kassan accepterar samma mobilnummer med vanligt och hårt blanksteg | Databas, inloggad användare och start av betalning |
 
-- öppna en produktsida från katalogen,
-- lägga en produkt i varukorgen, öka antalet och ta bort produkten,
-- få ett felmeddelande i kassan när kontaktuppgifter saknas – ett negativt testfall,
-- se att sökfältet accepterar text men inte bara mellanslag,
-- läsa rubriken på sidan Vår historia.
+## Buggen i kassan
 
-Kassatestet genomför ingen betalning och skapar ingen beställning.
+Kassan klagade på ett mobilnummer som såg ut som `070 123 45 67`. Det visade sig att blanksteget efter `070` var ett hårt blanksteg. Det ser ut som ett vanligt mellanrum, men är ett annat tecken.
 
-## Rött test till grönt
+I `checkout-phone.test.ts` prövades samma nummer med båda sorternas blanksteg. Testfallet med hårt blanksteg blev rött eftersom kassan svarade `400` och visade ett fel vid telefonfältet. Koden tog bort vanliga blanksteg före kontrollen men lämnade kvar det hårda. Efter att kassan började hoppa över båda sorterna gick samma test grönt. Båda fallen gav då `201` i testet, där databasen och betalningen är mockade.
 
-För att visa att ett test kan upptäcka en bugg ändrades varukorgens plusknapp tillfälligt så att den ökade antalet med två i stället för ett. Testet blev rött: varukorgen visade tre produkter när den skulle visa två. När ändringen återställdes gick samma test grönt. Buggen var avsiktligt införd och finns inte kvar.
+## Reflektion
 
-## AI och granskning
+Mockning passar när jag vill testa vad appen gör med ett visst svar från ett API. I mejltestet kunde jag kontrollera adressen och totalsumman utan att skicka något mejl. Om jag vill veta om ett riktigt mejl kommer fram behöver jag testa med Resend också. Frakttestet är enklare, eftersom jag bara behöver ge funktionen ett belopp och kontrollera svaret. Jag använde Codex som stöd för att skriva testerna och förstå varför kassan klagade på telefonnumret. Jag tittade på vad testet faktiskt fick för svar och jämförde de två numren. Det hjälpte mig att se hur ett tecken som knappt går att skilja från ett vanligt mellanrum kunde få hela beställningen att stanna.
 
-Jag använde Codex som stöd för att ta fram och felsöka E2E-testerna. Ett av testförslagen behövde ändras eftersom produktnamnet visades med versaler i katalogen men med vanlig stavning i varukorgen. Testet misslyckades därför trots att rätt produkt visades. Väljaren för kassans felmeddelande behövde också göras mer specifik eftersom sidan hade flera element med samma roll.
+## Gröna testkörningar
 
-Arbetet visade att ett rött test inte alltid betyder att det är fel i appen. Felet kan också finnas i testet, som när testet jämförde produktnamn med olika stora och små bokstäver. Det kan även bero på testmiljön: kassatestet behövde en miljöinställning innan appen kunde validera kontaktuppgifterna. Därför undersökte jag orsaken innan jag ändrade appens kod.
+Bilderna visar utskrifterna från två separata körningar av Vitest.
+
+![Enhetstester i Vitest, fem godkända](docs/testresultat/enhetstester.png)
+
+![Integrationstester i Vitest, fem godkända](docs/testresultat/integrationstester.png)
