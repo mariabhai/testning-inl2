@@ -26,7 +26,8 @@ const contactSchema = z.object({
     z.email("Ange en giltig e-postadress."),
   ),
   phone: textField("Ange ett giltigt svenskt telefonnummer.").refine(
-    (value) => /^(?:0|\+46|0046)[1-9]\d{6,8}$/.test(value.replace(/[ -]/g, "")),
+    (value) =>
+      /^(?:0|\+46|0046)[1-9]\d{6,8}$/.test(value.replace(/[ \u00a0-]/g, "")),
     "Ange ett giltigt svenskt telefonnummer.",
   ),
   streetAddress: textField("Ange din gatuadress."),
